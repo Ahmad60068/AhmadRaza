@@ -1,0 +1,13 @@
+/* Navbar */
+.navbar { background: transparent; transition: 0.4s; }
+.navbar.scrolled { background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+
+/* Hero Slider */
+.hero { height: 90vh; position: relative; background-size: cover; background-position: center; background-image: url('https://source.unsplash.com/1600x900/?perfume,luxury'); transition: background-image 1s ease-in-out; }
+.overlay { position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.35); }
+.hero-content { position: relative; top: 40%; transform: translateY(-40%); color: white; }
+
+/* Cards Hover */
+.service-card, .perfume-card { transition: transform .3s ease, box-shadow .3s ease; }
+.service-card:hover, .perfume-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+.card-img-top { height: 260px; object-fit: cover; }
