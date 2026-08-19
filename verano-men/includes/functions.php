@@ -117,7 +117,11 @@ function paginate(int $total, int $perPage = 12, int $current = 1): array
 
 function validate_image_upload(array $file, int $maxBytes = 2097152): array
 {
-    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+    $uploadError = $file['error'] ?? UPLOAD_ERR_NO_FILE;
+    if ($uploadError === UPLOAD_ERR_INI_SIZE) {
+        return ['valid' => false, 'error' => 'The image must be smaller than 2 MB.'];
+    }
+    if ($uploadError !== UPLOAD_ERR_OK) {
         return ['valid' => false, 'error' => 'Please choose an image.'];
     }
     if (($file['size'] ?? 0) > $maxBytes) {
