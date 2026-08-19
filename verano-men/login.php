@@ -22,8 +22,8 @@ require __DIR__ . '/includes/header.php';
     <?php if (!empty($errors['form'])): ?><div class="alert alert-danger"><?= e($errors['form']) ?></div><?php endif; ?>
     <form method="post" novalidate>
         <?= csrf_field() ?>
-        <div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" value="<?= e($email) ?>" required></div>
-        <div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" required></div>
+        <div class="mb-3"><label class="form-label" for="email">Email</label><input autocomplete="username" class="form-control" id="email" name="email" type="email" value="<?= e($email) ?>" required></div>
+        <div class="mb-3"><label class="form-label" for="password">Password</label><input autocomplete="current-password" class="form-control" id="password" name="password" type="password" required></div>
         <button class="btn btn-gold w-100" type="submit">Sign in</button>
     </form>
     <p class="mt-4">New here? <a href="<?= e(url('register.php')) ?>">Create an account</a></p>

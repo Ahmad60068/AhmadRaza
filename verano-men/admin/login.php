@@ -19,8 +19,8 @@ $pageTitle = 'Admin sign in';
     <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
     <form method="post">
         <?= csrf_field() ?>
-        <div class="mb-3"><label class="form-label" for="identity">Username or email</label><input class="form-control" id="identity" name="identity" required></div>
-        <div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" required></div>
+        <div class="mb-3"><label class="form-label" for="identity">Username or email</label><input autocomplete="username" class="form-control" id="identity" name="identity" required></div>
+        <div class="mb-3"><label class="form-label" for="password">Password</label><input autocomplete="current-password" class="form-control" id="password" name="password" type="password" required></div>
         <button class="btn btn-gold w-100" type="submit">Sign in</button>
     </form>
 </div></div></div></body></html>
