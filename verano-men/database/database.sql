@@ -93,7 +93,6 @@ CREATE TABLE cart (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_cart_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT chk_cart_owner CHECK (user_id IS NOT NULL OR session_id IS NOT NULL),
     UNIQUE KEY uq_cart_user (user_id),
     UNIQUE KEY uq_cart_session (session_id),
     INDEX idx_cart_session (session_id)
@@ -121,7 +120,6 @@ CREATE TABLE wishlist (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_wishlist_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT chk_wishlist_owner CHECK (user_id IS NOT NULL OR session_id IS NOT NULL),
     UNIQUE KEY uq_wishlist_user (user_id),
     UNIQUE KEY uq_wishlist_session (session_id),
     INDEX idx_wishlist_session (session_id)
