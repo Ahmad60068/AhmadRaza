@@ -289,7 +289,33 @@ INSERT INTO reviews (product_id, user_id, rating, title, comment, status) VALUES
 (5,1,5,'Perfect everyday tee','The weight is excellent and it holds its shape after washing.','approved'),
 (9,1,4,'Sharp polo','A very clean polo that works for the office and dinner.','approved'),
 (18,1,5,'Great layering piece','The overshirt has become my go-to weekend layer.','approved'),
-(13,1,5,'Excellent tailoring','The shoulder and length are exactly right.','approved');
+(13,1,5,'Excellent tailoring','The shoulder and length are exactly right.','approved'),
+(19,1,4,'Easy weekday uniform','The chinos have a clean line and enough stretch for long days.','approved'),
+(2,1,5,'Resort-ready linen','Light, breathable, and even better in person.','approved');
+
+INSERT INTO contact_messages (name, email, phone, subject, message, status, created_at) VALUES
+('Ayesha Khan','ayesha.khan@example.com','+92 301 5550101','Sizing advice','Could you recommend a size for the Oxford Essential Shirt?','new','2026-08-14 10:30:00'),
+('Bilal Ahmed','bilal.ahmed@example.com','+92 302 5550102','Delivery question','I would like to confirm delivery timing for Lahore.','read','2026-07-28 14:15:00'),
+('Hassan Raza','hassan.raza@example.com','+92 303 5550103','Private appointment','I am interested in a private fitting for formalwear.','replied','2026-06-11 16:45:00');
+
+INSERT INTO orders
+(order_number, user_id, session_token, full_name, email, phone, address, city, postal_code, country, payment_method, subtotal, shipping, total, status, notes, created_at) VALUES
+('VM-20260118-00001',1,NULL,'Demo Customer','customer@example.com','+92 300 1234567','MM Alam Road','Lahore','54000','Pakistan','Cash on Delivery',7498.00,250.00,7748.00,'Pending','Please call before delivery.','2026-01-18 11:20:00'),
+('VM-20260307-00002',1,NULL,'Demo Customer','customer@example.com','+92 300 1234567','MM Alam Road','Lahore','54000','Pakistan','Cash on Delivery',12999.00,0.00,12999.00,'Confirmed',NULL,'2026-03-07 15:05:00'),
+('VM-20260522-00003',NULL,'guest-demo-session-token','Omar Farooq','omar.farooq@example.com','+92 304 5550104','Gulberg III','Lahore','54660','Pakistan','Cash on Delivery',12997.00,0.00,12997.00,'Shipped','Leave the parcel with reception.','2026-05-22 09:40:00'),
+('VM-20260812-00004',1,NULL,'Demo Customer','customer@example.com','+92 300 1234567','MM Alam Road','Lahore','54000','Pakistan','Cash on Delivery',10398.00,0.00,10398.00,'Delivered',NULL,'2026-08-12 13:10:00');
+
+INSERT INTO order_items (order_id, product_id, product_name, quantity, unit_price, size, color) VALUES
+(1,1,'Oxford Essential Shirt',1,4999.00,'M','White'),
+(1,5,'Essential Crew Tee',1,2499.00,'M','Black'),
+(2,13,'Tailored Black Blazer',1,12999.00,'40','Black'),
+(3,9,'Signature Pique Polo',1,3999.00,'L','Navy'),
+(3,19,'Everyday Chino',2,4499.00,'32','Navy'),
+(4,2,'Linen Resort Shirt',1,4899.00,'L','Sand'),
+(4,14,'Classic White Dress Shirt',1,5499.00,'40','White');
+
+UPDATE products SET stock = stock - 1 WHERE id IN (1,2,5,9,13,14);
+UPDATE products SET stock = stock - 2 WHERE id = 19;
 
 INSERT INTO newsletter_subscribers (email) VALUES
 ('style@veranomen.com'), ('hello@example.com');
