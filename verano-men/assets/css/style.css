@@ -6,3 +6,6 @@ h1, h2, h3, .navbar-brand { font-family: Montserrat, sans-serif; }
 .text-bg-warning { background-color: var(--vm-gold) !important; color: var(--vm-black) !important; }
 .btn-gold { background: var(--vm-gold); border-color: var(--vm-gold); color: var(--vm-black); }
 .btn-gold:hover { background: #9d834d; border-color: #9d834d; color: #fff; }
+.product-card-image { aspect-ratio: 4 / 5; overflow: hidden; display: block; background: var(--vm-cream); }
+.product-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.product-card { overflow: hidden; }

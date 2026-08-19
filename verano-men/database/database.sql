@@ -140,6 +140,7 @@ CREATE TABLE orders (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     order_number VARCHAR(40) NOT NULL UNIQUE,
     user_id INT UNSIGNED NULL,
+    session_token VARCHAR(128) NULL,
     full_name VARCHAR(120) NOT NULL,
     email VARCHAR(190) NOT NULL,
     phone VARCHAR(30) NOT NULL,
@@ -157,6 +158,7 @@ CREATE TABLE orders (
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL ON UPDATE CASCADE,
     INDEX idx_orders_user (user_id),
+    INDEX idx_orders_session_token (session_token),
     INDEX idx_orders_status (status),
     INDEX idx_orders_email (email),
     INDEX idx_orders_order_number (order_number)

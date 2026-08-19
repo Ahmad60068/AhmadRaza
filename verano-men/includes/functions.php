@@ -148,6 +148,11 @@ function product_query(array $filters = []): array
         $where[] = 'p.category_id = ?';
         $params[] = (int) $filters['category_id'];
     }
+    foreach (['featured' => 'is_featured', 'new_arrival' => 'is_new_arrival', 'best_seller' => 'is_best_seller'] as $filterKey => $column) {
+        if (!empty($filters[$filterKey])) {
+            $where[] = "p.{$column} = 1";
+        }
+    }
     if (!empty($filters['min_price']) && is_numeric($filters['min_price'])) {
         $where[] = 'COALESCE(p.sale_price, p.price) >= ?';
         $params[] = (float) $filters['min_price'];
@@ -156,12 +161,12 @@ function product_query(array $filters = []): array
         $where[] = 'COALESCE(p.sale_price, p.price) <= ?';
         $params[] = (float) $filters['max_price'];
     }
-    $sorts = ['newest' => 'p.created_at DESC', 'price_low' => 'COALESCE(p.sale_price,p.price) ASC', 'price_high' => 'COALESCE(p.sale_price,p.price) DESC', 'name' => 'p.name ASC'];
+    $sorts = ['newest' => 'p.created_at DESC, p.id DESC', 'price_low' => 'COALESCE(p.sale_price,p.price) ASC, p.id ASC', 'price_high' => 'COALESCE(p.sale_price,p.price) DESC, p.id ASC', 'name' => 'p.name ASC, p.id ASC', 'featured' => 'p.is_featured DESC, p.created_at DESC, p.id DESC'];
     $order = $sorts[$filters['sort'] ?? 'newest'] ?? $sorts['newest'];
     $count = $pdo->prepare('SELECT COUNT(*) FROM products p WHERE ' . implode(' AND ', $where));
     $count->execute($params);
     $pagination = paginate((int) $count->fetchColumn(), (int) ($filters['per_page'] ?? 12), (int) ($filters['page'] ?? 1));
-    $stmt = $pdo->prepare('SELECT p.*, c.name AS category_name FROM products p JOIN categories c ON c.id = p.category_id WHERE ' . implode(' AND ', $where) . " ORDER BY {$order} LIMIT ? OFFSET ?");
+    $stmt = $pdo->prepare('SELECT p.*, c.name AS category_name, COALESCE(ROUND(AVG(CASE WHEN r.status = "approved" THEN r.rating END), 1), 0) AS average_rating, COUNT(CASE WHEN r.status = "approved" THEN r.id END) AS review_count FROM products p JOIN categories c ON c.id = p.category_id LEFT JOIN reviews r ON r.product_id = p.id WHERE ' . implode(' AND ', $where) . " GROUP BY p.id ORDER BY {$order} LIMIT ? OFFSET ?");
     $values = $params;
     $values[] = $pagination['per_page'];
     $values[] = $pagination['offset'];
