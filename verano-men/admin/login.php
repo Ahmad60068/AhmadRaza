@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/../includes/admin-auth.php';
+if (current_user() && !current_admin()) {
+    flash('error', 'Customer accounts cannot access the administration area.');
+    redirect('index.php');
+}
 if (current_admin()) redirect('admin/index.php');
 $error = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
