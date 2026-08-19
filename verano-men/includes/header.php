@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/functions.php';
-$pageTitle = $pageTitle ?? SITE_NAME;
+$pageTitle = $pageTitle ?? site_value('site_name', SITE_NAME);
 ?>
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($pageTitle) ?> | <?= e(SITE_NAME) ?></title>
-    <meta name="description" content="<?= e(SITE_TAGLINE) ?>">
+    <title><?= e($pageTitle) ?> | <?= e(site_value('site_name', SITE_NAME)) ?></title>
+    <meta name="description" content="<?= e(site_value('site_tagline', SITE_TAGLINE)) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">

@@ -22,7 +22,7 @@ function create_order(array $data): array
             }
             $subtotal += (float) $item['quantity'] * (float) ($item['sale_price'] ?: $item['price']);
         }
-        $shipping = $subtotal < FREE_SHIPPING_THRESHOLD ? SHIPPING_FEE : 0.0;
+        $shipping = $subtotal < free_shipping_threshold() ? shipping_fee() : 0.0;
         $owner = cart_owner();
         $orderNumber = '';
         for ($attempt = 0; $attempt < 5; $attempt++) {

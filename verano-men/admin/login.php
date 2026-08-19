@@ -13,9 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     else redirect('admin/index.php');
 }
 $pageTitle = 'Admin sign in';
-require __DIR__ . '/../includes/header.php';
 ?>
-<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-5">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($pageTitle) ?></title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"><link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>"></head><body class="bg-dark"><div class="container py-5"><div class="row justify-content-center"><div class="col-lg-5 bg-white rounded p-4">
     <h1 class="mb-4">Administration</h1>
     <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
     <form method="post">
@@ -24,5 +23,4 @@ require __DIR__ . '/../includes/header.php';
         <div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" required></div>
         <button class="btn btn-gold w-100" type="submit">Sign in</button>
     </form>
-</div></div></div>
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+</div></div></div></body></html>

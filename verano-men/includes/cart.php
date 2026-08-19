@@ -116,6 +116,6 @@ function cart_totals(?array $items = null): array
 {
     $items = $items ?? cart_items();
     $subtotal = array_reduce($items, static fn(float $total, array $item): float => $total + (float) $item['line_total'], 0.0);
-    $shipping = $subtotal > 0 && $subtotal < FREE_SHIPPING_THRESHOLD ? SHIPPING_FEE : 0.0;
+    $shipping = $subtotal > 0 && $subtotal < free_shipping_threshold() ? shipping_fee() : 0.0;
     return ['subtotal' => $subtotal, 'shipping' => $shipping, 'total' => $subtotal + $shipping];
 }

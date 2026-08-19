@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../includes/admin.php';
+require_admin();
+if($_SERVER['REQUEST_METHOD']==='POST'){require_valid_csrf();$id=(int)($_POST['id']??0);$action=$_POST['action']??'';if($action==='delete')db()->prepare('DELETE FROM reviews WHERE id=?')->execute([$id]);elseif(in_array($action,['approved','pending'],true))db()->prepare('UPDATE reviews SET status=? WHERE id=?')->execute([$action,$id]);flash('success','Review updated.');redirect('admin/reviews.php');}
+$reviews=db()->query('SELECT r.*,p.name product_name,u.full_name FROM reviews r JOIN products p ON p.id=r.product_id LEFT JOIN users u ON u.id=r.user_id ORDER BY r.created_at DESC')->fetchAll();$pageTitle='Reviews';require __DIR__.'/../includes/admin-header.php';
+?>
+<h1 class="h2 mb-4">Reviews</h1><div class="table-responsive bg-white"><table class="table"><thead><tr><th>Product</th><th>Customer</th><th>Rating</th><th>Review</th><th>Status</th><th></th></tr></thead><tbody><?php foreach($reviews as $review): ?><tr><td><?= e($review['product_name']) ?></td><td><?= e($review['full_name']?:'Guest') ?></td><td><?= (int)$review['rating'] ?>/5</td><td><strong><?= e($review['title']) ?></strong><br><?= e($review['comment']) ?></td><td><?= e($review['status']) ?></td><td><form method="post" class="d-inline"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$review['id'] ?>"><input type="hidden" name="action" value="<?= $review['status']==='approved'?'pending':'approved' ?>"><button class="btn btn-sm btn-outline-dark"><?= $review['status']==='approved'?'Unapprove':'Approve' ?></button></form><form method="post" class="d-inline"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$review['id'] ?>"><input type="hidden" name="action" value="delete"><button class="btn btn-sm btn-link text-danger">Delete</button></form></td></tr><?php endforeach; ?></tbody></table></div>
+<?php require __DIR__.'/../includes/admin-footer.php'; ?>

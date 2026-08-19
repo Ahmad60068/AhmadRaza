@@ -6,7 +6,7 @@ $navCategories = categories();
 ?>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Primary navigation">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="<?= e(url('index.php')) ?>">VÉRANO <span>MEN</span></a>
+        <a class="navbar-brand fw-bold" href="<?= e(url('index.php')) ?>"><?= e(site_value('site_name', SITE_NAME)) ?></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="siteNav">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">

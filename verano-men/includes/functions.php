@@ -29,6 +29,38 @@ function money(float|int|string $amount): string
     return CURRENCY_SYMBOL . ' ' . number_format((float) $amount, 0);
 }
 
+function site_value(string $key, string $fallback = ''): string
+{
+    if (!isset($GLOBALS['verano_site_settings'])) {
+        $GLOBALS['verano_site_settings'] = [];
+        try {
+            foreach (db()->query('SELECT setting_key, setting_value FROM settings')->fetchAll() as $row) {
+                $GLOBALS['verano_site_settings'][$row['setting_key']] = (string) $row['setting_value'];
+            }
+        } catch (Throwable $exception) {
+            $GLOBALS['verano_site_settings'] = [];
+        }
+    }
+    return array_key_exists($key, $GLOBALS['verano_site_settings']) ? $GLOBALS['verano_site_settings'][$key] : $fallback;
+}
+
+function save_site_value(string $key, string $value): void
+{
+    $stmt = db()->prepare('INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)');
+    $stmt->execute([$key, $value]);
+    $GLOBALS['verano_site_settings'][$key] = $value;
+}
+
+function shipping_fee(): float
+{
+    return (float) site_value('shipping_fee', (string) SHIPPING_FEE);
+}
+
+function free_shipping_threshold(): float
+{
+    return (float) site_value('free_shipping_threshold', (string) FREE_SHIPPING_THRESHOLD);
+}
+
 function slugify(string $value): string
 {
     $value = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value) ?: $value;

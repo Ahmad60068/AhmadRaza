@@ -3,7 +3,7 @@ USE verano_men;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS newsletter_subscribers, contact_messages, reviews, order_items, orders,
-    wishlist_items, wishlist, cart_items, cart, product_images, products, categories, admins, users;
+    wishlist_items, wishlist, cart_items, cart, product_images, products, categories, admins, users, settings;
 SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE users (
@@ -219,6 +219,25 @@ CREATE TABLE newsletter_subscribers (
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_newsletter_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE settings (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    setting_key VARCHAR(100) NOT NULL UNIQUE,
+    setting_value TEXT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO settings (setting_key, setting_value) VALUES
+('site_name','VÉRANO MEN'),
+('site_tagline','Modern Style. Timeless Confidence.'),
+('contact_email','hello@veranomen.com'),
+('contact_phone','+92 300 1234567'),
+('contact_address','MM Alam Road, Lahore, Pakistan'),
+('shipping_fee','250'),
+('free_shipping_threshold','10000'),
+('map_query','MM Alam Road Lahore Pakistan'),
+('map_latitude','31.5204'),
+('map_longitude','74.3587');
 
 INSERT INTO users (full_name, email, phone, password, city, country) VALUES
 ('Demo Customer', 'customer@example.com', '+92 300 1234567', '$2y$10$VxmU0DH0g.zgowWXySQFQeHtaVcTLe2L3gwjramdtLobbcGBr3qy.', 'Lahore', 'Pakistan');
