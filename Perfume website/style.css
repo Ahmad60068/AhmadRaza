@@ -11,3 +11,6 @@
 .service-card, .perfume-card { transition: transform .3s ease, box-shadow .3s ease; }
 .service-card:hover, .perfume-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
 .card-img-top { height: 260px; object-fit: cover; }
+
+/* Broken images */
+.img-load-error { min-height: 120px; background: #f1f1f1; border: 1px dashed #c9c9c9; }
