@@ -16,7 +16,7 @@ let index = 0;
 const hero = document.querySelector(".hero");
 setInterval(() => {
   index = (index + 1) % sliderImages.length;
-  hero.style.backgroundImage = `url(${sliderImages[index]})`;
+  hero.style.backgroundImage = `url("${encodeURI(sliderImages[index])}")`;
 }, 2000);
 
 // Contact form validation + success
