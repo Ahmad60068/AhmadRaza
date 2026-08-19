@@ -1,13 +1,52 @@
+/* Anchor targets must clear the fixed navbar */
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
 /* Navbar */
-.navbar { background: transparent; transition: 0.4s; }
+.navbar { background: transparent; transition: background-color .4s ease, box-shadow .4s ease; }
 .navbar.scrolled { background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+.navbar.scrolled .navbar-brand, .navbar.scrolled .nav-link { color: #212529; }
+.navbar .nav-link:focus-visible, .navbar .navbar-brand:focus-visible { outline: 2px solid #0d6efd; outline-offset: 3px; }
 
 /* Hero Slider */
-.hero { height: 90vh; position: relative; background-size: cover; background-position: center; background-image: url('https://source.unsplash.com/1600x900/?perfume,luxury'); transition: background-image 1s ease-in-out; }
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-color: #1a1a1a;
+  background-image: url('pic1.jpg');
+}
+@supports (min-height: 90dvh) { .hero { min-height: 90dvh; } }
+
+/* Cross-fade layer: JS points --hero-next at the incoming slide, then adds .fading */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-next, none);
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.hero.fading::before { opacity: 1; }
 .overlay { position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.35); }
-.hero-content { position: relative; top: 40%; transform: translateY(-40%); color: white; }
+.hero-content { position: relative; color: white; padding: 6rem 1rem 2rem; }
 
 /* Cards Hover */
 .service-card, .perfume-card { transition: transform .3s ease, box-shadow .3s ease; }
 .service-card:hover, .perfume-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
-.card-img-top { height: 260px; object-fit: cover; }
+.card-img-top { aspect-ratio: 4 / 3; object-fit: cover; }
+
+@media (min-width: 768px) {
+  .card-img-top { height: 260px; aspect-ratio: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero::before, .navbar, .service-card, .perfume-card { transition: none; }
+  .service-card:hover, .perfume-card:hover { transform: none; }
+}

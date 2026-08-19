@@ -1,39 +1,72 @@
-// Navbar scroll effect
-const navbar = document.getElementById("mainNavbar");
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 50) navbar.classList.add("scrolled");
-  else navbar.classList.remove("scrolled");
-});
+(function () {
+  "use strict";
 
-// Hero slider images
-const sliderImages = [
-  "https://source.unsplash.com/1600x900/?perfume,luxury",
-  "https://source.unsplash.com/1600x900/?perfume,bottle",
-  "https://source.unsplash.com/1600x900/?fragrance,rose",
-  "https://source.unsplash.com/1600x900/?perfume,collection"
-];
-let index = 0;
-const hero = document.querySelector(".hero");
-setInterval(() => {
-  index = (index + 1) % sliderImages.length;
-  hero.style.backgroundImage = `url(${sliderImages[index]})`;
-}, 2000);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Contact form validation + success
-const form = document.getElementById("contactForm");
-const alertBox = document.getElementById("formAlert");
-form.addEventListener("submit", function(e){
-  e.preventDefault();
-  if(!form.checkValidity()){
-    form.classList.add('was-validated');
-    return;
+  // Navbar scroll effect
+  const navbar = document.getElementById("mainNavbar");
+  if (navbar) {
+    let queued = false;
+    const syncNavbar = () => {
+      queued = false;
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
+    };
+    window.addEventListener("scroll", () => {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(syncNavbar);
+    });
+    syncNavbar();
   }
-  alertBox.style.display = 'block';
-  alertBox.className = 'alert alert-success';
-  alertBox.textContent = 'Thank you! Your message has been sent.';
-  form.reset();
-  form.classList.remove('was-validated');
-});
 
-// Footer year
-document.getElementById("year").textContent = new Date().getFullYear();
+  // Hero slider
+  const hero = document.querySelector(".hero");
+  const sliderImages = ["pic1.jpg", "pic2.jpg", "pic3.jpg", "pic4.jpg"];
+  const SLIDE_MS = 5000;
+  const FADE_MS = 1000;
+
+  if (hero && !reduceMotion && sliderImages.length > 1) {
+    sliderImages.forEach((src) => { new Image().src = src; });
+
+    let current = 0;
+    const advance = () => {
+      if (document.hidden) return;
+      const next = (current + 1) % sliderImages.length;
+      hero.style.setProperty("--hero-next", `url("${sliderImages[next]}")`);
+      hero.classList.add("fading");
+      window.setTimeout(() => {
+        hero.style.backgroundImage = `url("${sliderImages[next]}")`;
+        hero.classList.remove("fading");
+        current = next;
+      }, FADE_MS);
+    };
+    window.setInterval(advance, SLIDE_MS);
+  }
+
+  // Contact form validation + confirmation
+  const form = document.getElementById("contactForm");
+  const alertBox = document.getElementById("formAlert");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.classList.add("was-validated");
+        if (alertBox) alertBox.style.display = "none";
+        return;
+      }
+      if (alertBox) {
+        alertBox.style.display = "block";
+        alertBox.className = "mt-3 alert alert-success";
+        alertBox.textContent =
+          "Thanks! This demo site has no mail server yet, so nothing was sent \u2014 " +
+          "please email us at hello@perfumestudio.example instead.";
+      }
+      form.reset();
+      form.classList.remove("was-validated");
+    });
+  }
+
+  // Footer year
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+})();
