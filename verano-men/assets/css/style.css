@@ -1,0 +1,8 @@
+:root { --vm-black: #191919; --vm-charcoal: #252525; --vm-cream: #f5f1eb; --vm-gold: #b89b5e; }
+body { color: var(--vm-black); font-family: Inter, sans-serif; background: #fff; }
+h1, h2, h3, .navbar-brand { font-family: Montserrat, sans-serif; }
+.navbar-brand span { color: var(--vm-gold); }
+.bg-dark { background-color: var(--vm-charcoal) !important; }
+.text-bg-warning { background-color: var(--vm-gold) !important; color: var(--vm-black) !important; }
+.btn-gold { background: var(--vm-gold); border-color: var(--vm-gold); color: var(--vm-black); }
+.btn-gold:hover { background: #9d834d; border-color: #9d834d; color: #fff; }
